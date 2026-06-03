@@ -1,0 +1,64 @@
+{
+    "name": "CR Tools",
+    "short_name": "CR Tools",
+    "description": "Herramientas tributarias y financieras para Chile: IVA, UF, UTM, Dólar, Sueldo Líquido y más.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#003366",
+    "theme_color": "#003366",
+    "lang": "es-CL",
+    "orientation": "any",
+    "scope": "/",
+    "categories": ["finance", "utilities", "productivity"],
+    "icons": [
+        {
+            "src": "/assets/img/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/assets/img/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "Calculadora IVA",
+            "short_name": "IVA",
+            "url": "/tools/iva",
+            "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192" }]
+        },
+        {
+            "name": "UF Hoy",
+            "short_name": "UF",
+            "url": "/tools/uf",
+            "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192" }]
+        },
+        {
+            "name": "Dólar Observado",
+            "short_name": "Dólar",
+            "url": "/tools/dolar",
+            "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192" }]
+        },
+        {
+            "name": "Sueldo Líquido",
+            "short_name": "Sueldo",
+            "url": "/tools/sueldo",
+            "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192" }]
+        }
+    ],
+    "screenshots": [
+        {
+            "src": "/assets/img/screenshot-desktop.png",
+            "sizes": "1280x720",
+            "type": "image/png",
+            "form_factor": "wide",
+            "label": "Dashboard CR Tools"
+        }
+    ],
+    "related_applications": [],
+    "prefer_related_applications": false
+}

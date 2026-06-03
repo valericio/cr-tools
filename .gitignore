@@ -1,0 +1,43 @@
+# ── Dependencias ──────────────────────────────────────────────
+/vendor/
+
+# ── Configuración con credenciales (NUNCA subir) ──────────────
+/cache/config.json
+
+# ── Cache generado automáticamente ───────────────────────────
+/cache/*.json
+!/cache/.htaccess
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+/cache/error.log
+
+# ── Rate limiter files ────────────────────────────────────────
+/cache/rl_*.json
+
+# ── Stats ─────────────────────────────────────────────────────
+/cache/stats.json
+
+# ── IDEs ──────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.code-workspace
+*.suo
+*.user
+
+# ── OS ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── PHP ───────────────────────────────────────────────────────
+*.env
+.env.local
+.env.production
+
+# ── Backups ───────────────────────────────────────────────────
+*.bak
+*.backup
+*.sql
+*.zip
+*.tar.gz

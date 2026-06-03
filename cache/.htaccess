@@ -1,0 +1,3 @@
+# Block all web access to cache directory
+Order deny,allow
+Deny from all

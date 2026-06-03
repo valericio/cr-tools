@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /cache/
+Disallow: /config/
+Disallow: /includes/
+Disallow: /api/
+
+Sitemap: https://tools.carrascoyreyes.cl/sitemap.xml

@@ -1,0 +1,93 @@
+# ============================================================
+# CR Tools — Apache Configuration
+# tools.carrascoyreyes.cl
+# ============================================================
+
+Options -Indexes -MultiViews
+ServerSignature Off
+
+# ── Rewrite Engine ─────────────────────────────────────────
+RewriteEngine On
+RewriteBase /
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Force www (opcional, descomentar si se requiere)
+# RewriteCond %{HTTP_HOST} !^www\. [NC]
+# RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Clean URLs para tools
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} ^/tools/([a-z0-9\-]+)$
+RewriteRule ^tools/([a-z0-9\-]+)$ tools/$1.php [L]
+
+# ── Security Headers ────────────────────────────────────────
+<IfModule mod_headers.c>
+    # Content Security Policy
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com; frame-ancestors 'none';"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+    # Remove server info
+    Header unset Server
+    Header unset X-Powered-By
+</IfModule>
+
+# ── MIME Types ──────────────────────────────────────────────
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+    AddType application/json .json
+    AddType image/svg+xml .svg
+    AddType text/javascript .js
+</IfModule>
+
+# ── Compression ─────────────────────────────────────────────
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+
+# ── Browser Caching ─────────────────────────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css              "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/svg+xml         "access plus 1 month"
+    ExpiresByType image/png             "access plus 1 month"
+    ExpiresByType image/webp            "access plus 1 month"
+    ExpiresByType application/manifest+json "access plus 1 week"
+    ExpiresByType text/html             "access plus 1 hour"
+</IfModule>
+
+# ── Block sensitive files ────────────────────────────────────
+<FilesMatch "\.(json|log|sh|sql|env|ini)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Allow manifest.json and sitemap.xml
+<Files "manifest.json">
+    Order allow,deny
+    Allow from all
+</Files>
+<Files "sitemap.xml">
+    Order allow,deny
+    Allow from all
+</Files>
+<Files "robots.txt">
+    Order allow,deny
+    Allow from all
+</Files>
+
+# ── Block config directory ───────────────────────────────────
+<IfModule mod_rewrite.c>
+    RewriteRule ^config/ - [F,L]
+    RewriteRule ^cache/ - [F,L]
+    RewriteRule ^includes/ - [F,L]
+</IfModule>
