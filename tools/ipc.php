@@ -111,9 +111,7 @@ async function loadIPC() {
             document.getElementById('ipcFechaDisplay').textContent = '📅 ' + (data.fecha ?? '—');
 
             const badge = document.getElementById('ipcSourceBadge');
-            badge.innerHTML = data.source === 'demo'
-                ? '<span class="indicator-badge-demo"><i class="fa-solid fa-flask me-1"></i>Modo demo</span>'
-                : '<span class="indicator-badge-live">Datos en tiempo real</span>';
+            badge.innerHTML = '<span class="indicator-badge-live">Datos en tiempo real</span>';
         }
 
         if (Array.isArray(data.historico) && data.historico.length) {

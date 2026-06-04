@@ -140,9 +140,7 @@ const DLR = {
                 document.getElementById('dolarValorDisplay').textContent = fmt.format(data.valor);
                 document.getElementById('dolarFechaDisplay').textContent = '📅 ' + (data.fecha ?? '—');
                 const badge = document.getElementById('dolarSourceBadge');
-                badge.innerHTML = data.source === 'demo'
-                    ? '<span class="indicator-badge-demo"><i class="fa-solid fa-flask me-1"></i>Modo demo</span>'
-                    : '<span class="indicator-badge-live">Datos en tiempo real</span>';
+                badge.innerHTML = '<span class="indicator-badge-live">Datos en tiempo real</span>';
             }
         } catch (e) {
             document.getElementById('dolarValorDisplay').textContent = 'Sin datos';

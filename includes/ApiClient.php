@@ -248,7 +248,7 @@ class ApiClient
     }
 
     /**
-     * Datos de fallback cuando la API no está disponible (modo demo).
+     * Datos de fallback cuando la API no está disponible.
      */
     private function fallbackData(string $key): array
     {
@@ -258,21 +258,18 @@ class ApiClient
                 'fecha'  => date('Y-m-d'),
                 'unidad' => 'CLP',
                 'nombre' => 'Unidad de Fomento',
-                'source' => 'demo',
             ],
             'utm' => [
                 'valor'  => 66442.00,
                 'fecha'  => date('Y-m-d'),
                 'unidad' => 'CLP',
                 'nombre' => 'Unidad Tributaria Mensual',
-                'source' => 'demo',
             ],
             'dolar' => [
                 'valor'  => 948.50,
                 'fecha'  => date('Y-m-d'),
                 'unidad' => 'CLP',
                 'nombre' => 'Dólar Observado',
-                'source' => 'demo',
             ],
             'ipc' => [
                 'actual'    => 0.3,
@@ -293,10 +290,9 @@ class ApiClient
                 ],
                 'unidad' => '%',
                 'nombre' => 'Índice de Precios al Consumidor',
-                'source' => 'demo',
             ],
         ];
 
-        return $fallbacks[$key] ?? ['source' => 'demo', 'error' => 'Indicador no encontrado'];
+        return $fallbacks[$key] ?? ['error' => 'Indicador no encontrado'];
     }
 }

@@ -33,7 +33,7 @@ define('GA4_ID', $dynamicConfig['ga4_id'] ?? '');
 
 // ── Admin Credentials ────────────────────────────────────────
 define('ADMIN_USER',     $dynamicConfig['admin_user'] ?? 'admin');
-define('ADMIN_PASS_HASH', $dynamicConfig['admin_pass_hash'] ?? '$2y$12$8KjxQf6z7mQbvG4lNxT5gOhPaJwVdFmK.9sRqHpL2nMeW0xBcCuJu');
+define('ADMIN_PASS_HASH', $dynamicConfig['admin_pass_hash'] ?? '$2y$12$UJO1HsTzgYaymS/0KHOFYu5bhv/SUnkAx6tENbBXTrdHH2/BWPA0S');
 
 // ── Rutas del sistema ────────────────────────────────────────
 define('ROOT_DIR',     dirname(__DIR__));

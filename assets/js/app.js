@@ -190,10 +190,12 @@ export const Toast = {
         if (!container) {
             container = document.createElement('div');
             container.id = 'toast-container';
+            const isMobile = window.innerWidth < 576;
             container.style.cssText = `
-                position: fixed; bottom: 1.5rem; right: 1.5rem;
+                position: fixed;
+                ${isMobile ? 'left: 1rem; right: 1rem; bottom: 1rem;' : 'bottom: 1.5rem; right: 1.5rem;'}
                 z-index: 9999; display: flex; flex-direction: column;
-                gap: 0.5rem; max-width: 350px;
+                gap: 0.5rem; max-width: ${isMobile ? '100%' : '350px'};
             `;
             document.body.appendChild(container);
         }

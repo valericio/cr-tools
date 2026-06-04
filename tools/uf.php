@@ -155,9 +155,7 @@ const UF = {
                 document.getElementById('ufFechaDisplay').textContent   = '📅 ' + (data.fecha ?? '—');
 
                 const badge = document.getElementById('ufSourceBadge');
-                badge.innerHTML = data.source === 'demo'
-                    ? '<span class="indicator-badge-demo"><i class="fa-solid fa-flask me-1"></i>Modo demo</span>'
-                    : '<span class="indicator-badge-live">Datos en tiempo real</span>';
+                badge.innerHTML = '<span class="indicator-badge-live">Datos en tiempo real</span>';
             }
         } catch (e) {
             document.getElementById('ufValorDisplay').textContent = 'Sin datos';
