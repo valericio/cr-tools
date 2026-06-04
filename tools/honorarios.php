@@ -16,6 +16,22 @@ $pageDescription = 'Calcula la retención de honorarios en Chile. Porcentaje con
 $pageKeywords    = 'retención honorarios chile, calcular honorarios, boleta honorarios, retencion 13.5%';
 $bodyClass       = 'tool-page';
 
+$honorariosYear = (int)date('Y');
+$honorariosRates = [
+    2024 => 13.0,
+    2025 => 13.5,
+    2026 => 14.5,
+    2027 => 15.5,
+    2028 => 17.0,
+];
+$honorariosTasa = 13.5;
+foreach ($honorariosRates as $y => $r) {
+    if ($y <= $honorariosYear) {
+        $honorariosTasa = $r;
+    }
+}
+define('HONORARIOS_TASA_DEFAULT', $honorariosTasa / 100);
+
 require_once INCLUDES_DIR . 'header.php';
 require_once INCLUDES_DIR . 'nav.php';
 ?>
@@ -64,16 +80,16 @@ require_once INCLUDES_DIR . 'nav.php';
                             <div class="mb-4">
                                 <label class="form-label-cr" for="hTasa">
                                     Tasa de Retención
-                                    <span class="badge rounded-pill ms-2" style="background:rgba(0,174,239,0.12);color:var(--cr-accent);font-size:0.7rem" id="hTasaBadge">13.5%</span>
+                                    <span class="badge rounded-pill ms-2" style="background:rgba(0,174,239,0.12);color:var(--cr-accent);font-size:0.7rem" id="hTasaBadge"><?= number_format(HONORARIOS_TASA_DEFAULT * 100, 1) ?>%</span>
                                 </label>
                                 <div class="d-flex align-items-center gap-3">
                                     <input type="range" class="form-range flex-grow-1" id="hTasaRange"
-                                           min="1" max="25" step="0.5" value="13.5"
+                                           min="1" max="25" step="0.5" value="<?= HONORARIOS_TASA_DEFAULT * 100 ?>"
                                            oninput="HN.updateTasa(this.value)"
                                            aria-label="Porcentaje de retención">
                                     <div class="d-flex gap-1">
                                         <input type="number" class="input-cr text-center"
-                                               id="hTasa" value="13.5" min="1" max="25" step="0.5"
+                                               id="hTasa" value="<?= HONORARIOS_TASA_DEFAULT * 100 ?>" min="1" max="25" step="0.5"
                                                style="width:80px" oninput="HN.syncSlider(this.value)"
                                                aria-label="Porcentaje exacto">
                                         <span class="input-suffix">%</span>
@@ -81,7 +97,7 @@ require_once INCLUDES_DIR . 'nav.php';
                                 </div>
                                 <div class="alert-cr-info mt-2">
                                     <i class="fa-solid fa-circle-info"></i>
-                                    <span>Tasa vigente 2025: <strong>13.5%</strong> (Ley 21.133, gradual hasta 17% en 2028)</span>
+                                    <span>Tasa vigente <?= date('Y') ?>: <strong><?= number_format(HONORARIOS_TASA_DEFAULT * 100, 1) ?>%</strong> (Ley 21.133, gradual hasta 17% en 2028)</span>
                                 </div>
                             </div>
 
@@ -136,11 +152,27 @@ require_once INCLUDES_DIR . 'nav.php';
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr><td>2024</td><td class="font-mono">13.0%</td><td><span class="badge bg-secondary">Pasado</span></td></tr>
-                                        <tr class="table-active"><td><strong>2025</strong></td><td class="font-mono fw-700">13.5%</td><td><span class="badge bg-success">Vigente</span></td></tr>
-                                        <tr><td>2026</td><td class="font-mono">14.5%</td><td><span class="badge bg-secondary">Próximo</span></td></tr>
-                                        <tr><td>2027</td><td class="font-mono">15.5%</td><td><span class="badge bg-secondary">Próximo</span></td></tr>
-                                        <tr><td>2028+</td><td class="font-mono">17.0%</td><td><span class="badge bg-secondary">Final</span></td></tr>
+                                        <?php foreach ($honorariosRates as $y => $rate): ?>
+                                        <?php
+                                            $isLast = ($y === 2028);
+                                            $yearLabel = $isLast ? '2028+' : (string)$y;
+                                            $class = '';
+                                            $badge = 'bg-secondary';
+                                            $label = 'Próximo';
+                                            if ($y < $honorariosYear) {
+                                                $label = 'Pasado';
+                                            } elseif ($y === $honorariosYear || ($isLast && $honorariosYear >= 2028)) {
+                                                $class = 'table-active';
+                                                $badge = 'bg-success';
+                                                $label = 'Vigente';
+                                            }
+                                        ?>
+                                        <tr class="<?= $class ?>">
+                                            <td<?= $label === 'Vigente' ? ' class="fw-700"' : '' ?>><?= $yearLabel ?></td>
+                                            <td class="font-mono<?= $label === 'Vigente' ? ' fw-700' : '' ?>"><?= number_format($rate, 1) ?>%</td>
+                                            <td><span class="badge <?= $badge ?>"><?= $label ?></span></td>
+                                        </tr>
+                                        <?php endforeach; ?>
                                     </tbody>
                                 </table>
                             </div>

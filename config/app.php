@@ -3,14 +3,14 @@
  * CR Tools — App Configuration
  * 
  * @package CRTools
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 declare(strict_types=1);
 
 // ── Aplicación ───────────────────────────────────────────────
 define('APP_NAME',    'CR Tools');
-define('APP_VERSION', '1.0.0');
+define('APP_VERSION', '1.0.1');
 define('APP_URL',     'https://tools.carrascoyreyes.cl');
 define('APP_LANG',    'es-CL');
 define('APP_TIMEZONE', 'America/Santiago');
